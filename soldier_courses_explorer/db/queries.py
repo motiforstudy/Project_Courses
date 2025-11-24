@@ -1,6 +1,6 @@
-from connection import make_connection
+from soldier_courses_explorer.db.connection import make_connection
 
-def make_query_1(keyword):
+def search_by_institution(keyword):
     connection = make_connection()
     my_cursor = connection.cursor()
 
@@ -13,10 +13,8 @@ def make_query_1(keyword):
     my_cursor.close()
     connection.close()
 
-# make_query_1("יאיר אסודי מקצועות המים הצלה")
 
-
-def make_query_2(keyword):
+def search_by_course(keyword):
     connection = make_connection()
     cursor = connection.cursor()
 
@@ -29,28 +27,34 @@ def make_query_2(keyword):
     cursor.close()
     connection.close()
 
-# make_query_2("הצלה")
 
-
-def make_query_3():
+def get_most_common_course():
     connection = make_connection()
     cursor = connection.cursor()
 
     cursor.execute("SELECT course, COUNT(*) AS num FROM courses GROUP BY course ORDER BY num DESC LIMIT 1;")
-    cur_1 = cursor.fetchall()
-    print(cur_1)
-    cursor.execute("SELECT course, COUNT(*) AS num FROM courses GROUP BY course ORDER BY num LIMIT 1;")
+
     cur_2 = cursor.fetchall()
     print(cur_2)
-
 
     cursor.close()
     connection.close()
 
-# make_query_3()
+
+def get_least_common_course():
+    connection = make_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT course, COUNT(*) AS num FROM courses GROUP BY course ORDER BY num LIMIT 1;")
+
+    cur_1 = cursor.fetchall()
+    print(cur_1)
+
+    cursor.close()
+    connection.close()
 
 
-def make_query_4():
+def get_course_count_per_district():
     connection = make_connection()
     cursor = connection.cursor()
 
@@ -63,20 +67,20 @@ def make_query_4():
     cursor.close()
     connection.close()
 
-# make_query_4()
 
-
-def make_query_5():
+def run_free_query():
 
     user_query = input("please enter your query: ")
-    while user_query != "SELECT":
-        print("please enter good query")
+    the_start_of_user_input = user_query[:6]
+    while (the_start_of_user_input != "SELECT") and (the_start_of_user_input != "select"):
+        print("please enter good query that start with SELECT")
         user_query = input("please enter your query: ")
+        the_start_of_user_input = user_query[:6]
 
     connection = make_connection()
     cursor = connection.cursor()
 
-    cursor.execute(f"{user_query}")
+    cursor.execute(user_query)
     cur = cursor.fetchall()
 
     for row in cur:
@@ -84,5 +88,3 @@ def make_query_5():
 
     cursor.close()
     connection.close()
-
-make_query_5()
